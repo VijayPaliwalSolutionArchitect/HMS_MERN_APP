@@ -51,6 +51,13 @@ npm run dev
 ```
 The Vite dev server starts on `http://localhost:5173`.
 
+> **Demo Accounts (`npm run seed`):** In development (`AUTO_SEED_DEMO=true`), the backend automatically seeds demo accounts on startup (or run `cd backend && npm run seed`):
+> - **Admin**: `admin@shivamitcs.org` / `Admin@1234`
+> - **Patient**: `patient@shivamitcs.org` / `Patient@1234`
+> - **Doctor**: `doctor@shivamitcs.org` / `Doctor@1234`
+> - **Nurse**: `nurse@shivamitcs.org` / `Nurse@1234`
+> - **Receptionist**: `reception@shivamitcs.org` / `Reception@1234`
+
 ---
 
 ## 3. Option B: Run with Docker Compose (Recommended)

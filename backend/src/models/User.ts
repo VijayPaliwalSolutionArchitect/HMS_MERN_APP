@@ -19,7 +19,9 @@ export interface IUser {
     state?: string;
     zipCode?: string;
   };
-  avatar?: string; // S3 URL
+  avatar?: string; // S3 URL or Google picture URL
+  authProvider?: 'local' | 'google';
+  googleId?: string;
   isActive: boolean;
   failedLoginAttempts: number;
   lockedUntil?: Date;
@@ -53,6 +55,8 @@ const UserSchema = new Schema<IUser, UserModel, IUserMethods>(
       zipCode: String,
     },
     avatar: { type: String },
+    authProvider: { type: String, enum: ['local', 'google'], default: 'local' },
+    googleId: { type: String, unique: true, sparse: true, index: true },
     isActive: { type: Boolean, default: true, index: true },
     failedLoginAttempts: { type: Number, default: 0 },
     lockedUntil: { type: Date },

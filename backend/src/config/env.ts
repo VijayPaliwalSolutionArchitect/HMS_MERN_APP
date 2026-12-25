@@ -7,6 +7,10 @@ const envSchema = z.object({
   // AWS config (non-secret — just region/resource names)
   AWS_REGION: z.string().default('us-east-1'),
   AWS_SECRET_NAME: z.string().default('hms/app-secrets'),
+  // Google OAuth (optional — enables Google Sign-In when set)
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  // Auto-seed demo Admin/Patient/Staff accounts in development
+  AUTO_SEED_DEMO: z.enum(['true', 'false']).default('true'),
   // Log level
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug']).default('info'),
 });

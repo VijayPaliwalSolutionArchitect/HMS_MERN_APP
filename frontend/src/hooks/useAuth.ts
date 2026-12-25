@@ -16,6 +16,14 @@ export function useAuth() {
     },
   });
 
+  const googleLoginMutation = useMutation({
+    mutationFn: (idToken: string) =>
+      api.post<{ data: { user: AuthUser; accessToken: string } }>('/auth/google', { idToken }),
+    onSuccess: ({ data }) => {
+      dispatch(setCredentials({ user: data.data.user, accessToken: data.data.accessToken }));
+    },
+  });
+
   const logoutMutation = useMutation({
     mutationFn: () => api.post('/auth/logout'),
     onSuccess: () => {
@@ -24,5 +32,5 @@ export function useAuth() {
     },
   });
 
-  return { user, accessToken, isAuthenticated, loginMutation, logoutMutation };
+  return { user, accessToken, isAuthenticated, loginMutation, googleLoginMutation, logoutMutation };
 }

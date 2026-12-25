@@ -18,6 +18,10 @@ export const LoginSchema = z.object({
   password: z.string().min(1),
 });
 
+export const GoogleLoginSchema = z.object({
+  idToken: z.string().min(1, 'Google ID token is required'),
+});
+
 export const ForgotPasswordSchema = z.object({
   email: z.string().email(),
 });

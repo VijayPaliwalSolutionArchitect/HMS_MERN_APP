@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
+import { OAuth2Client } from 'google-auth-library';
 import { User, IUser } from '../../models/User';
 import { RefreshToken, hashToken } from '../../models/RefreshToken';
 import { AppError, AuthError, ConflictError } from '../../middleware/errorHandler';
@@ -85,6 +86,81 @@ export async function loginUser(
   user.lockedUntil = undefined;
   user.lastLogin = new Date();
   await user.save();
+
+  const tokens = await createTokenPair(user, jwtSecret, meta);
+  return { user, tokens };
+}
+
+/**
+ * Verifies an official Google Identity Services ID token via google-auth-library,
+ * finds or creates the corresponding HMS user (defaulting new accounts to 'patient'),
+ * and issues a standard HMS JWT + refresh token pair.
+ */
+export async function loginWithGoogle(
+  idToken: string,
+  jwtSecret: string,
+  meta: { userAgent?: string; ip?: string }
+): Promise<{ user: IUser; tokens: TokenPair }> {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  if (!clientId) {
+    throw new AppError(503, 'GOOGLE_AUTH_NOT_CONFIGURED', 'Google Sign-In is not configured on the server');
+  }
+
+  const client = new OAuth2Client(clientId);
+  let payload;
+  try {
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: clientId,
+    });
+    payload = ticket.getPayload();
+  } catch {
+    throw new AuthError('Invalid or expired Google credential');
+  }
+
+  if (!payload || !payload.email || !payload.email_verified) {
+    throw new AuthError('Google account email is missing or unverified');
+  }
+
+  const email = payload.email.toLowerCase();
+  let user = await User.findOne({ email });
+
+  if (user) {
+    if (!user.isActive) {
+      throw new AuthError('Account is deactivated');
+    }
+    if (!user.googleId) {
+      user.googleId = payload.sub;
+    }
+    if (!user.avatar && payload.picture) {
+      user.avatar = payload.picture;
+    }
+    user.lastLogin = new Date();
+    await user.save();
+  } else {
+    const firstName = payload.given_name?.trim() || payload.name?.split(' ')[0] || 'Patient';
+    const lastName = payload.family_name?.trim() || payload.name?.split(' ').slice(1).join(' ') || 'User';
+
+    user = await User.create({
+      firstName,
+      lastName,
+      email,
+      password: crypto.randomBytes(32).toString('hex'),
+      role: 'patient',
+      authProvider: 'google',
+      googleId: payload.sub,
+      avatar: payload.picture,
+      lastLogin: new Date(),
+    });
+
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const patientModule = await import('../../models/Patient' as any);
+      await patientModule.Patient.create({ userId: user._id });
+    } catch {
+      // Patient model creation best-effort
+    }
+  }
 
   const tokens = await createTokenPair(user, jwtSecret, meta);
   return { user, tokens };

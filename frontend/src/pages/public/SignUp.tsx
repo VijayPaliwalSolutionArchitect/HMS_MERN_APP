@@ -5,7 +5,10 @@ import { z } from 'zod';
 import { useNavigate, Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { ShieldCheck, CalendarCheck2, FileText, Moon, Sun, ArrowLeft } from 'lucide-react';
+import { GoogleLogin } from '@react-oauth/google';
+import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import { useAuth } from '@/hooks/useAuth';
 import { useAppDispatch } from '@/store/hooks';
 import { setCredentials, AuthUser } from '@/store/authSlice';
 import { Button } from '@/components/ui/button';
@@ -25,7 +28,9 @@ type SignUpForm = z.infer<typeof signUpSchema>;
 export function SignUp() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const { googleLoginMutation } = useAuth();
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const hasGoogleClient = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -172,6 +177,37 @@ export function SignUp() {
                   {registerMutation.isPending ? 'Creating account...' : 'Create Account'}
                 </Button>
               </form>
+
+              {hasGoogleClient && (
+                <div className="space-y-3">
+                  <div className="relative flex items-center justify-center">
+                    <div className="border-t border-border w-full" />
+                    <span className="bg-card px-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Or
+                    </span>
+                    <div className="border-t border-border w-full" />
+                  </div>
+                  <div className="flex justify-center">
+                    <GoogleLogin
+                      text="signup_with"
+                      onSuccess={(credentialResponse) => {
+                        if (!credentialResponse.credential) {
+                          toast.error('Google did not return an ID token');
+                          return;
+                        }
+                        googleLoginMutation.mutate(credentialResponse.credential, {
+                          onSuccess: () => navigate('/dashboard', { replace: true }),
+                          onError: () => toast.error('Google sign-up failed'),
+                        });
+                      }}
+                      onError={() => toast.error('Google sign-up was cancelled or failed')}
+                      theme={isDark ? 'filled_black' : 'outline'}
+                      shape="rectangular"
+                      width="360"
+                    />
+                  </div>
+                </div>
+              )}
 
               <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
                 Already have an account?{' '}

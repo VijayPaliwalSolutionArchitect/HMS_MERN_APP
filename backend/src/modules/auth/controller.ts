@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { RegisterSchema, LoginSchema, ForgotPasswordSchema, ResetPasswordSchema } from './schema';
+import { RegisterSchema, LoginSchema, GoogleLoginSchema, ForgotPasswordSchema, ResetPasswordSchema } from './schema';
 import * as AuthService from './service';
 import { successResponse } from '../../types/api';
 import { ValidationError, AuthError } from '../../middleware/errorHandler';
@@ -46,6 +46,28 @@ export async function login(req: Request, res: Response, next: NextFunction): Pr
     const { user, tokens } = await AuthService.loginUser(
       input.data.email,
       input.data.password,
+      jwtSecret,
+      { userAgent: req.headers['user-agent'], ip: req.ip }
+    );
+
+    res.cookie('refreshToken', tokens.refreshToken, REFRESH_COOKIE_OPTIONS);
+    res.json(successResponse({
+      user: { _id: user._id, email: user.email, firstName: user.firstName, lastName: user.lastName, role: user.role },
+      accessToken: tokens.accessToken,
+    }));
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function googleLogin(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const input = GoogleLoginSchema.safeParse(req.body);
+    if (!input.success) throw new ValidationError('Invalid input', input.error.flatten().fieldErrors as Record<string, unknown>);
+
+    const { jwtSecret } = getSecrets(req);
+    const { user, tokens } = await AuthService.loginWithGoogle(
+      input.data.idToken,
       jwtSecret,
       { userAgent: req.headers['user-agent'], ip: req.ip }
     );

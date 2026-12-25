@@ -4,6 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ShieldCheck, Lock, HeartPulse, Eye, EyeOff, Moon, Sun, UserPlus } from 'lucide-react';
+import { GoogleLogin } from '@react-oauth/google';
+import toast from 'react-hot-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,18 +20,19 @@ const signInSchema = z.object({
 type SignInForm = z.infer<typeof signInSchema>;
 
 export function SignIn() {
-  const { loginMutation } = useAuth();
+  const { loginMutation, googleLoginMutation } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: { pathname: string } })?.from?.pathname ?? '/dashboard';
   const [showPassword, setShowPassword] = useState(false);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const hasGoogleClient = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
 
-  const { register, handleSubmit, formState: { errors } } = useForm<SignInForm>({
+  const { register, handleSubmit, setValue, formState: { errors } } = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
   });
 
@@ -37,6 +40,11 @@ export function SignIn() {
     loginMutation.mutate(data, {
       onSuccess: () => navigate(from, { replace: true }),
     });
+  };
+
+  const fillDemo = (email: string, password: string) => {
+    setValue('email', email, { shouldValidate: true });
+    setValue('password', password, { shouldValidate: true });
   };
 
   return (
@@ -181,6 +189,64 @@ export function SignIn() {
                   {loginMutation.isPending ? 'Signing in...' : 'Sign In to Portal'}
                 </Button>
               </form>
+
+              {hasGoogleClient && (
+                <div className="space-y-3">
+                  <div className="relative flex items-center justify-center">
+                    <div className="border-t border-border w-full" />
+                    <span className="bg-card px-2.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Or
+                    </span>
+                    <div className="border-t border-border w-full" />
+                  </div>
+                  <div className="flex justify-center">
+                    <GoogleLogin
+                      onSuccess={(credentialResponse) => {
+                        if (!credentialResponse.credential) {
+                          toast.error('Google did not return an ID token');
+                          return;
+                        }
+                        googleLoginMutation.mutate(credentialResponse.credential, {
+                          onSuccess: () => navigate(from, { replace: true }),
+                          onError: () => toast.error('Google sign-in failed'),
+                        });
+                      }}
+                      onError={() => toast.error('Google sign-in was cancelled or failed')}
+                      theme={isDark ? 'filled_black' : 'outline'}
+                      shape="rectangular"
+                      width="360"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {import.meta.env.DEV && (
+                <div className="rounded-lg border border-border bg-surface-low p-3 space-y-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-secondary">
+                    Demo Review Quick-Fill (Dev)
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => fillDemo('admin@shivamitcs.org', 'Admin@1234')}
+                      className="text-xs font-bold bg-card"
+                    >
+                      Fill Admin
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => fillDemo('patient@shivamitcs.org', 'Patient@1234')}
+                      className="text-xs font-bold bg-card"
+                    >
+                      Fill Patient
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               <div className="pt-4 border-t border-border text-center space-y-2.5">
                 <p className="text-xs text-muted-foreground">New outpatient or family caregiver?</p>
