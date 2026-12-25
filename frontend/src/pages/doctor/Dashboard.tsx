@@ -79,10 +79,10 @@ export function DoctorDashboard() {
     <div className="space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-          {greetingByHour()}, Dr. {user?.firstName} 👨‍⚕️
+        <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground tracking-tight">
+          {greetingByHour()}, Dr. {user?.firstName}
         </h1>
-        <p className="text-[12px] text-slate-500 mt-0.5">
+        <p className="text-sm text-muted-foreground mt-0.5">
           {dateLabel} · {todayAppts.length} patients today
           {criticalLabs.length > 0 && ` · ${criticalLabs.length} critical lab result${criticalLabs.length > 1 ? 's' : ''} need review`}
         </p>

@@ -4,6 +4,7 @@ import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
 import { KpiCard } from '@/components/Shared/KpiCard';
 import { AlertItem } from '@/components/Shared/AlertItem';
+import { StaggerGrid, StaggerItem } from '@/components/ui/motion';
 
 interface Appointment {
   _id: string; date?: string; timeSlot?: string; status?: string; reason?: string;
@@ -32,14 +33,14 @@ function formatDate(d?: string): string {
 }
 
 function formatApptDate(dateStr?: string): { day: string; month: string; bg: string; text: string } {
-  if (!dateStr) return { day: '—', month: '—', bg: 'bg-slate-100', text: 'text-slate-500' };
+  if (!dateStr) return { day: '—', month: '—', bg: 'bg-muted', text: 'text-muted-foreground' };
   const d = new Date(dateStr);
   const day   = d.getDate().toString();
   const month = d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
   const daysAway = Math.ceil((d.getTime() - Date.now()) / 86400000);
-  if (daysAway <= 3)  return { day, month, bg: 'bg-blue-50',    text: 'text-blue-700' };
-  if (daysAway <= 14) return { day, month, bg: 'bg-emerald-50', text: 'text-emerald-700' };
-  return { day, month, bg: 'bg-slate-100', text: 'text-slate-500' };
+  if (daysAway <= 3)  return { day, month, bg: 'bg-emerald-500/15', text: 'text-emerald-700 dark:text-emerald-300' };
+  if (daysAway <= 14) return { day, month, bg: 'bg-teal-500/15', text: 'text-teal-700 dark:text-teal-300' };
+  return { day, month, bg: 'bg-muted', text: 'text-muted-foreground' };
 }
 
 export function PatientDashboard() {
@@ -119,45 +120,53 @@ export function PatientDashboard() {
   ].slice(0, 5);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            {greetingByHour()}, {user?.firstName} 👋
+          <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground tracking-tight">
+            {greetingByHour()}, {user?.firstName}
           </h1>
-          <p className="text-[12px] text-slate-500 mt-0.5">{nextApptLabel}</p>
+          <p className="text-sm text-muted-foreground mt-0.5">{nextApptLabel}</p>
         </div>
         <Link
           to="/patient/book-appointment"
-          className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-2 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-secondary px-4 py-2 rounded-lg transition-colors"
         >
-          + Book Appointment
+          <span>+ Book Appointment</span>
         </Link>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
-          title="Upcoming Appointments" value={apptQ.isLoading ? '…' : upcomingCount}
-          trend={nextAppt?.date ? `Next: ${new Date(nextAppt.date).toLocaleDateString('en-US', { weekday: 'short' })}` : 'None'}
-          trendDir="neutral" color="blue" icon="📅" isLoading={apptQ.isLoading}
-        />
-        <KpiCard
-          title="Active Prescriptions" value={rxQ.isLoading ? '…' : activePrescriptions.length}
-          trend="Active" trendDir="up" color="green" icon="💊" isLoading={rxQ.isLoading}
-        />
-        <KpiCard
-          title="Lab Results"          value={labQ.isLoading ? '…' : labResults.length}
-          trend={newLabCount > 0 ? `${newLabCount} new` : 'Up to date'} trendDir="neutral"
-          color="purple" icon="🔬" isLoading={labQ.isLoading}
-        />
-        <KpiCard
-          title="Outstanding Balance"  value={billsQ.isLoading ? '…' : outstandingAmt > 0 ? `$${outstandingAmt.toLocaleString()}` : '$0'}
-          trend={unpaidBills.length > 0 ? `${unpaidBills.length} due` : 'All paid'} trendDir={unpaidBills.length > 0 ? 'down' : 'neutral'}
-          color="amber" icon="💰" isLoading={billsQ.isLoading}
-        />
-      </div>
+      <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StaggerItem>
+          <KpiCard
+            title="Upcoming Appointments" value={apptQ.isLoading ? '…' : upcomingCount}
+            trend={nextAppt?.date ? `Next: ${new Date(nextAppt.date).toLocaleDateString('en-US', { weekday: 'short' })}` : 'None'}
+            trendDir="neutral" color="blue" icon="📅" isLoading={apptQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Active Prescriptions" value={rxQ.isLoading ? '…' : activePrescriptions.length}
+            trend="Active" trendDir="up" color="green" icon="💊" isLoading={rxQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Lab Results"          value={labQ.isLoading ? '…' : labResults.length}
+            trend={newLabCount > 0 ? `${newLabCount} new` : 'Up to date'} trendDir="neutral"
+            color="purple" icon="🔬" isLoading={labQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Outstanding Balance"  value={billsQ.isLoading ? '…' : outstandingAmt > 0 ? `$${outstandingAmt.toLocaleString()}` : '$0'}
+            trend={unpaidBills.length > 0 ? `${unpaidBills.length} due` : 'All paid'} trendDir={unpaidBills.length > 0 ? 'down' : 'neutral'}
+            color="amber" icon="💰" isLoading={billsQ.isLoading}
+          />
+        </StaggerItem>
+      </StaggerGrid>
 
       {/* Main grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

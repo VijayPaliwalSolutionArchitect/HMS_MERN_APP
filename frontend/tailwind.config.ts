@@ -11,6 +11,8 @@ export default {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        'surface-low': 'hsl(var(--surface-low))',
+        'surface-container': 'hsl(var(--surface-container))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
@@ -40,7 +42,11 @@ export default {
           foreground: 'hsl(var(--card-foreground))',
         },
       },
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        display: ['"Brygada 1918"', 'Georgia', 'serif'],
+        sans: ['"PT Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Spline Sans Mono"', 'ui-monospace', 'monospace'],
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

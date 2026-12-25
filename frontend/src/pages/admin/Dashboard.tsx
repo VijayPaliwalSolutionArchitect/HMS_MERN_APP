@@ -7,6 +7,7 @@ import { KpiCard } from '@/components/Shared/KpiCard';
 import { AppointmentRow } from '@/components/Shared/AppointmentRow';
 import { AlertItem } from '@/components/Shared/AlertItem';
 import { StatBar } from '@/components/Shared/StatBar';
+import { StaggerGrid, StaggerItem } from '@/components/ui/motion';
 import { cn } from '@/lib/utils';
 
 // Minimal types for dashboard queries
@@ -25,10 +26,10 @@ interface Appointment {
 interface InventoryItem { _id: string; name?: string; }
 
 const DEPT_STATS = [
-  { label: 'Cardiology',   value: 82, color: '#6366f1' },
-  { label: 'General Med',  value: 67, color: '#10b981' },
-  { label: 'Orthopedics',  value: 45, color: '#f59e0b' },
-  { label: 'Neurology',    value: 58, color: '#0ea5e9' },
+  { label: 'Cardiology',   value: 82, color: '#0F5132' },
+  { label: 'General Med',  value: 67, color: '#047857' },
+  { label: 'Orthopedics',  value: 45, color: '#52796F' },
+  { label: 'Neurology',    value: 58, color: '#10b981' },
 ];
 
 const PATIENT_SPARK  = [40, 45, 38, 52, 48, 60, 55, 70, 65, 80];
@@ -113,73 +114,81 @@ export function AdminDashboard() {
   ].slice(0, 3);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            {greetingByHour()}, {user?.firstName} 👋
+          <h1 className="font-display text-2xl md:text-3xl font-semibold text-foreground tracking-tight">
+            {greetingByHour()}, {user?.firstName}
           </h1>
-          <p className="text-[12px] text-slate-500 mt-0.5">
-            {dateLabel} · Hospital Overview
+          <p className="text-sm text-muted-foreground mt-0.5">
+            {dateLabel} · SHIVAM ITCS Command-Center
           </p>
         </div>
         <Link
           to="/admin/analytics"
-          className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-2 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-secondary px-4 py-2 rounded-lg transition-colors"
         >
-          📊 Analytics →
+          <span>View Analytics →</span>
         </Link>
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KpiCard
-          title="Total Patients"     value={patientsQ.isLoading ? '…' : patientsQ.isError ? '—' : totalPatients.toLocaleString()}
-          trend="12% this month"     trendDir="up"
-          color="blue"              icon="🏥"
-          sparklineData={PATIENT_SPARK}
-          isLoading={patientsQ.isLoading}
-        />
-        <KpiCard
-          title="Appointments Today" value={apptQ.isLoading ? '…' : todayAppts.length}
-          trend={`${todayAppts.filter(a => a.status === 'scheduled').length} pending`} trendDir="neutral"
-          color="green"             icon="📅"
-          sparklineData={APPT_SPARK}
-          isLoading={apptQ.isLoading}
-        />
-        <KpiCard
-          title="Revenue (MTD)"      value={revenueQ.isLoading ? '…' : revenueQ.isError ? '—' : `$${((revenueQ.data?.revenue || 0) / 1000).toFixed(1)}K`}
-          trend="8.2% vs last month" trendDir="up"
-          color="amber"             icon="💰"
-          sparklineData={REVENUE_SPARK}
-          isLoading={revenueQ.isLoading}
-        />
-        <KpiCard
-          title="Staff on Duty"      value="32"
-          trend="4 on leave"         trendDir="neutral"
-          color="purple"            icon="👥"
-          sparklineData={STAFF_SPARK}
-        />
-      </div>
+      <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StaggerItem>
+          <KpiCard
+            title="Total Patients"     value={patientsQ.isLoading ? '…' : patientsQ.isError ? '—' : totalPatients.toLocaleString()}
+            trend="12% this month"     trendDir="up"
+            color="blue"              icon="🏥"
+            sparklineData={PATIENT_SPARK}
+            isLoading={patientsQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Appointments Today" value={apptQ.isLoading ? '…' : todayAppts.length}
+            trend={`${todayAppts.filter(a => a.status === 'scheduled').length} pending`} trendDir="neutral"
+            color="green"             icon="📅"
+            sparklineData={APPT_SPARK}
+            isLoading={apptQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Revenue (MTD)"      value={revenueQ.isLoading ? '…' : revenueQ.isError ? '—' : `$${((revenueQ.data?.revenue || 0) / 1000).toFixed(1)}K`}
+            trend="8.2% vs last month" trendDir="up"
+            color="amber"             icon="💰"
+            sparklineData={REVENUE_SPARK}
+            isLoading={revenueQ.isLoading}
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <KpiCard
+            title="Staff on Duty"      value="32"
+            trend="4 on leave"         trendDir="neutral"
+            color="purple"            icon="👥"
+            sparklineData={STAFF_SPARK}
+          />
+        </StaggerItem>
+      </StaggerGrid>
 
       {/* Main grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Appointments card - takes 2 cols */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-50">
-            <h2 className="text-[13px] font-bold text-slate-900">Appointments</h2>
+        <div className="lg:col-span-2 bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
+            <h2 className="text-sm font-bold text-foreground">Appointments</h2>
             <div className="flex items-center gap-3">
-              <div className="flex gap-1 bg-slate-100 rounded-lg p-0.5">
+              <div className="flex gap-1 bg-surface-container rounded-lg p-0.5">
                 {(['today','upcoming'] as const).map(tab => (
                   <button key={tab} onClick={() => setApptTab(tab)}
-                    className={cn('px-3 py-1 text-xs font-medium rounded-md transition-colors capitalize',
-                      apptTab === tab ? 'bg-white shadow text-slate-900' : 'text-slate-500 hover:text-slate-700')}>
+                    className={cn('px-3 py-1 text-xs font-bold rounded-md transition-colors capitalize',
+                      apptTab === tab ? 'bg-card shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground')}>
                     {tab}
                   </button>
                 ))}
               </div>
-              <Link to="/admin/patients" className="text-[11px] font-semibold text-indigo-600 hover:underline">
+              <Link to="/admin/patients" className="text-xs font-bold text-primary hover:underline">
                 View all →
               </Link>
             </div>
@@ -235,23 +244,23 @@ export function AdminDashboard() {
         {/* Right column */}
         <div className="space-y-4">
           {/* Quick Actions */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-            <h2 className="text-[13px] font-bold text-slate-900 mb-3">Quick Actions</h2>
+          <div className="bg-card rounded-xl border border-border shadow-sm p-4">
+            <h2 className="text-sm font-bold text-foreground mb-3">Quick Actions</h2>
             <div className="grid grid-cols-2 gap-2">
               {[
                 { icon: '👤', label: 'New Patient',   sub: 'Register',      to: '/admin/patients' },
-                { icon: '📅', label: 'Book Appointment', sub: 'Schedule visit', to: '/admin/appointments' },
+                { icon: '📅', label: 'Book Appointment', sub: 'Schedule visit', to: '/admin/billing' },
                 { icon: '💰', label: 'Billing',       sub: 'Manage bills',  to: '/admin/billing' },
                 { icon: '👥', label: 'Staff',         sub: 'Manage team',   to: '/admin/staff' },
               ].map(({ icon, label, sub, to }) => (
                 <Link
                   key={label} to={to}
-                  className="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors group"
+                  className="flex items-center gap-2 p-2.5 rounded-xl border border-border bg-surface-low/50 hover:border-secondary hover:bg-surface-container transition-colors group"
                 >
                   <span className="text-base">{icon}</span>
                   <div>
-                    <p className="text-[11px] font-bold text-slate-700 group-hover:text-indigo-700">{label}</p>
-                    <p className="text-[10px] text-slate-400">{sub}</p>
+                    <p className="text-xs font-bold text-foreground group-hover:text-primary">{label}</p>
+                    <p className="text-[10px] text-muted-foreground">{sub}</p>
                   </div>
                 </Link>
               ))}
@@ -259,9 +268,9 @@ export function AdminDashboard() {
           </div>
 
           {/* Live Alerts */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-50">
-              <h2 className="text-[13px] font-bold text-slate-900">🔔 Live Alerts</h2>
+          <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+              <h2 className="text-sm font-bold text-foreground">Live Alerts</h2>
             </div>
             <div className="px-4 py-1">
               {alerts.map((a) => <AlertItem key={a.text} dotColor={a.dotColor} time={a.time}>{a.text}</AlertItem>)}
@@ -272,20 +281,20 @@ export function AdminDashboard() {
 
       {/* Bottom grid — department load + pending labs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+        <div className="bg-card rounded-xl border border-border shadow-sm p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-[13px] font-bold text-slate-900">Department Load</h2>
-            <Link to="/admin/analytics" className="text-[11px] text-indigo-600 hover:underline font-semibold">View report →</Link>
+            <h2 className="text-sm font-bold text-foreground">Department Load</h2>
+            <Link to="/admin/analytics" className="text-xs text-primary hover:underline font-bold">View report →</Link>
           </div>
           {DEPT_STATS.map(d => (
             <StatBar key={d.label} label={d.label} value={d.value} max={100} color={d.color} />
           ))}
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-50">
-            <h2 className="text-[13px] font-bold text-slate-900">Pending Lab Orders</h2>
-            <Link to="/admin/lab" className="text-[11px] text-indigo-600 hover:underline font-semibold">View all →</Link>
+        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+            <h2 className="text-sm font-bold text-foreground">Pending Lab Orders</h2>
+            <Link to="/admin/lab" className="text-xs text-primary hover:underline font-bold">View all →</Link>
           </div>
           <div className="px-4 divide-y divide-slate-50">
             {labQ.isLoading && (

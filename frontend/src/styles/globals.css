@@ -4,50 +4,64 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* SHIVAM ITCS HMS — Forest / Emerald / Sage Clinical Green (Light) */
+    --background: 143 84% 96%;          /* #EDFDF3 whisper-soft sage canvas */
+    --foreground: 152 27% 9%;           /* #111E18 deep forest ink */
+    --surface-low: 141 59% 94%;         /* #E7F8ED sidebar & topbar chrome */
+    --surface-container: 145 43% 92%;   /* #E1F2E8 hover & container tint */
+    --card: 0 0% 100%;                  /* #FFFFFF elevated clinical card */
+    --card-foreground: 152 27% 9%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 199 89% 48%;
+    --popover-foreground: 152 27% 9%;
+    --primary: 152 69% 19%;             /* #0F5132 Forest Green */
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 238 84% 60%;
+    --secondary: 163 100% 21%;          /* #006C4E Emerald */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 145 43% 92%;               /* #E1F2E8 */
+    --muted-foreground: 133 6% 27%;     /* #404942 sage slate */
+    --accent: 161 94% 24%;              /* #047857 Emerald highlight */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 199 89% 48%;
+    --destructive: 0 75% 42%;           /* #BA1A1A clinical crimson */
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 8% 77%;               /* #C0C9C0 crisp 1px outline */
+    --input: 120 8% 77%;
+    --ring: 163 100% 21%;               /* #006C4E */
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 238 84% 60%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 199 89% 48%;
+    /* SHIVAM ITCS HMS — Deep Forest Charcoal (Dark) */
+    --background: 154 47% 6%;           /* #081610 */
+    --foreground: 143 24% 87%;          /* #D6E6DC */
+    --surface-low: 152 27% 9%;          /* #111E18 */
+    --surface-container: 153 23% 11%;   /* #15221C */
+    --card: 152 27% 9%;                 /* #111E18 */
+    --card-foreground: 143 24% 87%;
+    --popover: 153 23% 11%;
+    --popover-foreground: 143 24% 87%;
+    --primary: 142 44% 71%;             /* #95D4AC soft mint-emerald */
+    --primary-foreground: 153 100% 11%; /* #003920 */
+    --secondary: 155 54% 66%;           /* #7BD8B1 */
+    --secondary-foreground: 162 100% 11%;
+    --muted: 150 18% 15%;               /* #1F2D26 */
+    --muted-foreground: 129 6% 75%;     /* #C0C9C0 */
+    --accent: 162 98% 24%;              /* #017756 */
+    --accent-foreground: 153 91% 80%;
+    --destructive: 6 100% 84%;
+    --destructive-foreground: 358 100% 21%;
+    --border: 133 6% 27%;               /* #404942 */
+    --input: 133 6% 27%;
+    --ring: 155 54% 66%;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground font-sans; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

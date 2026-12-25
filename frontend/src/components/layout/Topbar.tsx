@@ -25,35 +25,61 @@ export function Topbar() {
     const next = !isDark;
     setIsDark(next);
     localStorage.setItem('theme', next ? 'dark' : 'light');
-    // classList update handled by useEffect
   };
 
+  const initials = user
+    ? `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase()
+    : 'HM';
+
   return (
-    <header className="h-16 border-b border-border bg-white dark:bg-gray-900 flex items-center px-6 gap-4">
+    <header className="h-16 border-b border-border bg-surface-low flex items-center justify-between px-4 md:px-6 gap-4 shrink-0">
       <div className="flex-1 max-w-md">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input placeholder="Search patients, appointments..." className="pl-9 h-9" />
+          <Input
+            aria-label="Global HMS search"
+            placeholder="Search patients, MRN, appointments..."
+            className="pl-9 h-9 bg-card border-border focus-visible:ring-secondary"
+          />
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="w-5 h-5" />
-          {/* TODO: wire to notifications API in Phase 10 */}
-          <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 flex items-center justify-center text-[10px]">3</Badge>
+      <div className="flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-border text-xs font-bold text-secondary">
+          <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" aria-hidden="true" />
+          <span>Clinical Services Live</span>
+        </div>
+
+        <Button
+          variant="outline"
+          size="icon"
+          onClick={toggleDark}
+          aria-label="Toggle dark mode"
+          className="h-9 w-9 bg-card border-border hover:bg-surface-container"
+        >
+          {isDark ? <Sun className="w-4 h-4 text-secondary" /> : <Moon className="w-4 h-4 text-muted-foreground" />}
         </Button>
 
-        <Button variant="ghost" size="icon" onClick={toggleDark}>
-          {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label="Notifications"
+          className="relative h-9 w-9 bg-card border-border hover:bg-surface-container"
+        >
+          <Bell className="w-4 h-4 text-muted-foreground" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-destructive" aria-hidden="true" />
         </Button>
 
         {user && (
-          <div className="flex items-center gap-2 ml-2">
-            <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-              <span className="text-primary font-semibold text-sm">
-                {user.firstName[0]}{user.lastName[0]}
-              </span>
+          <div className="flex items-center gap-2.5 pl-2 border-l border-border">
+            <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+              {initials}
+            </div>
+            <div className="hidden sm:block leading-tight">
+              <p className="text-xs font-bold text-foreground">{user.firstName} {user.lastName}</p>
+              <Badge variant="secondary" className="mt-0.5 text-[10px] px-1.5 py-0 capitalize bg-secondary/15 text-secondary border-0">
+                {user.role}
+              </Badge>
             </div>
           </div>
         )}
