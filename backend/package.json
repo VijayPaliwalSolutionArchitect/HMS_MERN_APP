@@ -1,8 +1,8 @@
 {
-  "name": "backend",
+  "name": "shivam-itcs-hms-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "description": "SHIVAM ITCS Hospital Management System (HMS) REST & WebSocket API",
+  "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
@@ -18,7 +18,7 @@
     "buffer-equal-constant-time": "1.0.1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Vijay & Ajay Paliwal (SHIVAM ITCS)",
   "license": "ISC",
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "^3.0.0",

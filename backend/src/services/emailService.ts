@@ -36,8 +36,8 @@ export async function sendDocumentEmail(
   await transporter.sendMail({
     from: user,
     to,
-    subject: `Your ${formattedType} - Medicore HMS`,
-    text: `Dear ${patientName},\n\nPlease find attached your ${formattedType}.\n\nRegards,\nMedicore Hospital Management System`,
+    subject: `Your ${formattedType} - SHIVAM ITCS HMS`,
+    text: `Dear ${patientName},\n\nPlease find attached your ${formattedType}.\n\nRegards,\nSHIVAM ITCS Hospital Management System`,
     attachments: [
       {
         filename: `${documentType}.pdf`,

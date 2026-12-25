@@ -44,11 +44,13 @@ export function SignUp() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 to-accent/5 p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="w-12 h-12 rounded-xl bg-primary mx-auto mb-4 flex items-center justify-center">
-            <span className="text-white font-bold text-xl">H</span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="SHIVAM ITCS HMS"
+            className="w-12 h-12 rounded-xl mx-auto mb-4 object-contain"
+          />
           <CardTitle className="text-2xl">Create account</CardTitle>
-          <p className="text-muted-foreground text-sm">Register as a patient</p>
+          <p className="text-muted-foreground text-sm">SHIVAM ITCS HMS — Register as a patient</p>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">

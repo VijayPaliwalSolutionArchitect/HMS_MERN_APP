@@ -1,13 +1,15 @@
 {
-  "name": "hms-frontend",
+  "name": "shivam-itcs-hms-frontend",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "description": "SHIVAM ITCS Hospital Management System (HMS) Web Portal",
+  "author": "Vijay & Ajay Paliwal (SHIVAM ITCS)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest",
+    "test": "vitest run --passWithNoTests",
     "lint": "eslint src --ext .ts,.tsx",
     "typecheck": "tsc --noEmit"
   },

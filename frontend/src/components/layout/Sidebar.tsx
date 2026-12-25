@@ -54,11 +54,16 @@ export function Sidebar() {
       {/* Logo area */}
       <div className="flex items-center justify-between p-4 border-b border-border">
         {!collapsed && (
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-white font-bold text-sm">H</span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/logo.png"
+              alt="SHIVAM ITCS HMS"
+              className="w-8 h-8 rounded-lg object-contain bg-white"
+            />
+            <div className="leading-tight">
+              <span className="font-semibold text-sm text-gray-900 dark:text-white block">SHIVAM ITCS</span>
+              <span className="text-[11px] text-muted-foreground block">HMS Portal</span>
             </div>
-            <span className="font-semibold text-gray-900 dark:text-white">HMS</span>
           </div>
         )}
         <button

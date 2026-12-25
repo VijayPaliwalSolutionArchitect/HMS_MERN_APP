@@ -1,68 +1,50 @@
-# Hospital Management System using MERN Stack,Redux, TailwindCSS and Framer Motion
+# SHIVAM ITCS — Hospital Management System (HMS)
 
-<img src="images/1.jpg">
+**Product of SHIVAM ITCS**  
+**Developers:** Vijay Paliwal & Ajay Paliwal
 
-## Overview
+A full-stack, production-ready **Hospital Management System** built on the **MERN + TypeScript** stack with real-time Socket.IO events, Redis caching/pub-sub, role-based access control (RBAC), automated PDF generation, and Dockerized deployment.
 
-This Hospital Management System is a web application developed using the MERN (MongoDB, Express.js, React, Node.js) stack with Redux for state management and TailwindCSS for responsive UI design. The system aims to streamline hospital operations, improve patient care, and enhance overall efficiency.
+---
 
-<img src="images/2.jpg">
-<img src="images/3.jpg">
-## Features
+## Key Highlights
 
-- **User Authentication**: Secure user authentication system for administrators, doctors, and staff members.
-- **Patient Management**: Easily manage patient records, including admission, discharge, and medical history.
-- **Appointment Scheduling**: Efficiently schedule and manage patient appointments with doctors.
-- **Inventory Management**: Keep track of medical supplies and equipment inventory.
-- **Billing System**: Generate and manage invoices for patient services.
-- **Reports and Analytics**: Generate insightful reports and analytics for better decision-making.
-- **Responsive Design**: Taileing is used for a desktop-friendly and responsive user interface.
+- **5 Role-Based Portals**: Dedicated dashboards and workflows for **Admin**, **Doctor**, **Nurse**, **Patient**, and **Receptionist**.
+- **11 Backend Domain Modules**: Auth, Staff, Patients, Appointments, Billing & Invoicing (PDF), Lab Orders & Results, Pharmacy & Dispensing, Inventory & Stock Movements, Medical Documents, Analytics, and Hospital Settings.
+- **End-to-End Type Safety**: Strict TypeScript (`tsc --noEmit`) + Zod schema validation across both backend and frontend.
+- **Modern Frontend**: React 18, Vite 5, Tailwind CSS, TanStack Query v5, Redux Toolkit, React Hook Form, Recharts, and Framer Motion.
+- **Production Infrastructure**: Docker Compose (API, Nginx Frontend, MongoDB 7, Redis 7), GitHub Actions CI/CD, Trivy container scanning, Jest + `mongodb-memory-server` integration tests, and Vitest.
 
-## Prerequisites
+---
 
-Before you begin, ensure you have the following installed:
+## Documentation
 
-- [Node.js](https://nodejs.org/)
-- [MongoDB](https://www.mongodb.com/try/download/community)
+| Document | Description |
+| :--- | :--- |
+| [Architecture](docs/01-architecture.md) | System design, request lifecycle, RBAC, real-time Socket.IO + Redis, and security controls |
+| [Project Structure](docs/02-structure.md) | Complete directory layout for `backend/`, `frontend/`, `docs/`, and `screens/` |
+| [Features & Functionality](docs/03-features-and-functionality.md) | Detailed breakdown of modules, user roles, and API endpoints |
+| [VS Code Setup](docs/04-vscode-setup.md) | Recommended extensions, TypeScript/ESLint configuration, and debugging |
+| [Running & Deployment](docs/05-running-and-deployment.md) | Local development, Docker Compose, environment variables, and testing |
+| [Screens Index](screens/README.md) | UI screenshot gallery & capture guide by role |
 
-## Getting Started
+---
 
-1. **Clone the repository:**
+## Quick Start (Docker Compose)
 
-   ```bash
-   git clone https://github.com/all3n2601/HMSMern.git
-   ```
-2. **Navigate to the project directory:
+```bash
+# 1. Start MongoDB, Redis, Backend API (port 4451), and Frontend (port 5173)
+docker compose up --build
+```
 
-   ```bash
-   cd frontend
-   ```
-3. **Install dependencies:
+- **Frontend Portal:** `http://localhost:5173`
+- **Backend Health Check:** `http://localhost:4451/api/v1/health`
 
-   ```bash
-   npm install
-   ```
-4. **Set up MongoDB:
-   - Create a MongoDB database.
-   - Update the MongoDB connection string in env
-   - Create a secret jwt key in  server/config/config.js.
+For manual local development without Docker, see [docs/05-running-and-deployment.md](docs/05-running-and-deployment.md).
 
-5. **Start the application:
-
-   ```bash
-   npm run dev
-   ```
-
-## Contributing
-
-We welcome contributions! Please follow our contribution guidelines.
+---
 
 ## License
-This project is licensed under the MIT License.
 
-## Acknowledgments
-Thanks to the MERN and Redux TailwindCSS communities for their amazing tools and resources.
-
-## Contact
-For any inquiries or issues, please contact [allsurej@gmail.com].
-
+Licensed under the [Apache License 2.0](LICENSE).  
+© SHIVAM ITCS — Developed by Vijay Paliwal & Ajay Paliwal.

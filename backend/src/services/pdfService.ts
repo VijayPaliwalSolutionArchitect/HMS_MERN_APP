@@ -17,7 +17,7 @@ export async function generateDocumentPdf(doc: IDocument): Promise<Buffer> {
   let y = height - margin;
 
   // Header
-  page.drawText('MEDICORE HOSPITAL MANAGEMENT SYSTEM', {
+  page.drawText('SHIVAM ITCS — HOSPITAL MANAGEMENT SYSTEM', {
     x: margin,
     y,
     size: 14,
