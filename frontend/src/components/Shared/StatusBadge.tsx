@@ -1,33 +1,36 @@
-const STATUS_STYLES: Record<string, string> = {
-  active: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  inactive: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
-  pending: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400',
-  cancelled: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-  completed: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  // Billing statuses
-  draft: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
-  issued: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400',
-  paid: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  partial: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  overdue: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-  void: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
-  // Lab order statuses (pending + cancelled already covered above)
-  in_progress: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  // Lab result statuses
-  preliminary: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
-  final: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  amended: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400',
-  // Pharmacy prescription statuses (draft + cancelled already covered above)
-  dispensed: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  // Inventory movement types
-  in: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
-  out: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
-  adjustment: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-  waste: 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400',
-  // Lab priority statuses
-  routine: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
-  urgent: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400',
-  stat: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
+const STATUS_STYLES: Record<string, { badge: string; dot: string }> = {
+  active:      { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  inactive:    { badge: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+  pending:     { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  cancelled:   { badge: 'bg-destructive/15 text-destructive', dot: 'bg-destructive' },
+  completed:   { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  scheduled:   { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  confirmed:   { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  // Billing
+  draft:       { badge: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+  issued:      { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  paid:        { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  partial:     { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  overdue:     { badge: 'bg-destructive/15 text-destructive', dot: 'bg-destructive' },
+  unpaid:      { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  void:        { badge: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+  // Lab
+  in_progress: { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  processing:  { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  preliminary: { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  final:       { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  resulted:    { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  amended:     { badge: 'bg-orange-500/15 text-orange-700 dark:text-orange-300', dot: 'bg-orange-500' },
+  // Pharmacy & Inventory
+  dispensed:   { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  in:          { badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
+  out:         { badge: 'bg-destructive/15 text-destructive', dot: 'bg-destructive' },
+  adjustment:  { badge: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
+  waste:       { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  // Priority
+  routine:     { badge: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+  urgent:      { badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
+  stat:        { badge: 'bg-destructive/15 text-destructive', dot: 'bg-destructive' },
 };
 
 interface StatusBadgeProps {
@@ -36,12 +39,13 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, label }: StatusBadgeProps) {
-  const styles = STATUS_STYLES[status.toLowerCase()] ?? STATUS_STYLES['inactive'];
+  const cfg = STATUS_STYLES[status.toLowerCase()] ?? STATUS_STYLES['inactive'];
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${styles}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold capitalize ${cfg.badge}`}
     >
-      {label ?? status}
+      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} aria-hidden="true" />
+      {label ?? status.replace(/_/g, ' ')}
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -75,7 +75,7 @@ export function AdminSettings() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Settings</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">Settings</h1>
         <p className="text-muted-foreground">Hospital configuration</p>
       </div>
 
@@ -161,7 +161,7 @@ export function AdminSettings() {
 
             <div className="pt-2">
               <Button type="submit" disabled={saveMutation.isPending}>
-                {saveMutation.isPending ? 'Saving…' : 'Save Settings'}
+                {saveMutation.isPending ? 'Savingâ€¦' : 'Save Settings'}
               </Button>
             </div>
           </form>

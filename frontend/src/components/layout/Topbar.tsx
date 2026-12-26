@@ -1,11 +1,15 @@
-import { Bell, Moon, Sun, Search } from 'lucide-react';
+import { Bell, Moon, Sun, Search, Menu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useAppSelector } from '@/store/hooks';
 
-export function Topbar() {
+interface TopbarProps {
+  onOpenMobileMenu?: () => void;
+}
+
+export function Topbar({ onOpenMobileMenu }: TopbarProps) {
   const [isDark, setIsDark] = useState(() => {
     const stored = localStorage.getItem('theme');
     if (stored) return stored === 'dark';
@@ -32,9 +36,21 @@ export function Topbar() {
     : 'HM';
 
   return (
-    <header className="h-16 border-b border-border bg-surface-low flex items-center justify-between px-4 md:px-6 gap-4 shrink-0">
-      <div className="flex-1 max-w-md">
-        <div className="relative">
+    <header className="h-16 border-b border-border bg-surface-low/90 backdrop-blur-md flex items-center justify-between px-4 md:px-6 gap-3 shrink-0">
+      <div className="flex items-center gap-2.5 flex-1 max-w-md">
+        {onOpenMobileMenu && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={onOpenMobileMenu}
+            aria-label="Open navigation menu"
+            className="lg:hidden h-9 w-9 shrink-0 bg-card border-border"
+          >
+            <Menu className="w-4 h-4" />
+          </Button>
+        )}
+        <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             aria-label="Global HMS search"
@@ -72,7 +88,7 @@ export function Topbar() {
 
         {user && (
           <div className="flex items-center gap-2.5 pl-2 border-l border-border">
-            <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0F5132] to-[#0D9488] text-white flex items-center justify-center text-xs font-bold shadow-sm">
               {initials}
             </div>
             <div className="hidden sm:block leading-tight">

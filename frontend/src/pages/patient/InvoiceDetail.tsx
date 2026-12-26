@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+﻿import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import api from '@/lib/api';
@@ -26,7 +26,7 @@ function LoadingSkeleton() {
 function ErrorState({ message }: { message: string }) {
   return (
     <div className="text-center py-16 space-y-3">
-      <p className="text-lg font-medium text-gray-900 dark:text-white">{message}</p>
+      <p className="text-lg font-medium text-foreground">{message}</p>
       <Link
         to="/patient/billing"
         className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
@@ -206,7 +206,7 @@ export function PatientInvoiceDetail() {
                     <tr key={pmt._id ?? idx}>
                       <td className="py-2 pr-4">{new Date(pmt.paidAt).toLocaleDateString()}</td>
                       <td className="py-2 pr-4 capitalize">{pmt.method}</td>
-                      <td className="py-2 pr-4 text-muted-foreground">{pmt.reference ?? '—'}</td>
+                      <td className="py-2 pr-4 text-muted-foreground">{pmt.reference ?? 'â€”'}</td>
                       <td className="py-2 text-right font-medium">{fmt(pmt.amount)}</td>
                     </tr>
                   ))}

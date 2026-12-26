@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
@@ -103,7 +103,7 @@ export function AdminBilling() {
     },
   });
 
-  // NOTE: detail key omits 'admin' namespace intentionally — must be invalidated separately
+  // NOTE: detail key omits 'admin' namespace intentionally â€” must be invalidated separately
   // from the list query. All mutations call invalidateQueries for both keys.
   const { data: detailData, isLoading: detailLoading, isError: detailError } = useQuery<InvoiceDetailResponse>({
     queryKey: ['billing', detailInvoiceId],
@@ -247,7 +247,7 @@ export function AdminBilling() {
       accessorKey: 'patient',
       cell: (row) =>
         `${row.patient?.userId?.firstName ?? ''} ${row.patient?.userId?.lastName ?? ''}`.trim() ||
-        '—',
+        'â€”',
     },
     {
       header: 'Date',
@@ -349,7 +349,7 @@ export function AdminBilling() {
       {/* Page heading */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Billing</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Billing</h1>
           <p className="text-muted-foreground">Manage invoices and payments</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -394,7 +394,7 @@ export function AdminBilling() {
               {meta && meta.totalPages > 1 && (
                 <div className="flex items-center justify-between mt-4">
                   <p className="text-sm text-muted-foreground">
-                    Page {meta.page} of {meta.totalPages} — {meta.total} total invoices
+                    Page {meta.page} of {meta.totalPages} â€” {meta.total} total invoices
                   </p>
                   <div className="flex gap-2">
                     <Button
@@ -421,7 +421,7 @@ export function AdminBilling() {
         </CardContent>
       </Card>
 
-      {/* ── Create Invoice Dialog ── */}
+      {/* â”€â”€ Create Invoice Dialog â”€â”€ */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-2xl" onClose={() => setCreateOpen(false)}>
           <DialogHeader>
@@ -437,7 +437,7 @@ export function AdminBilling() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -488,7 +488,7 @@ export function AdminBilling() {
                         size="sm"
                         onClick={() => removeItem(i)}
                       >
-                        ✕
+                        âœ•
                       </Button>
                     )}
                   </div>
@@ -547,7 +547,7 @@ export function AdminBilling() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Record Payment Dialog ── */}
+      {/* â”€â”€ Record Payment Dialog â”€â”€ */}
       <Dialog open={!!payInvoiceId} onOpenChange={(open) => { if (!open) setPayInvoiceId(null); }}>
         <DialogContent onClose={() => setPayInvoiceId(null)}>
           <DialogHeader>
@@ -622,7 +622,7 @@ export function AdminBilling() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Void Invoice Dialog ── */}
+      {/* â”€â”€ Void Invoice Dialog â”€â”€ */}
       <Dialog open={!!voidInvoiceId} onOpenChange={(open) => { if (!open) setVoidInvoiceId(null); }}>
         <DialogContent onClose={() => setVoidInvoiceId(null)}>
           <DialogHeader>
@@ -666,7 +666,7 @@ export function AdminBilling() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Invoice Detail Dialog ── */}
+      {/* â”€â”€ Invoice Detail Dialog â”€â”€ */}
       <Dialog open={!!detailInvoiceId} onOpenChange={(open) => { if (!open) closeDetail(); }}>
         <DialogContent className="max-w-2xl" onClose={closeDetail}>
           <DialogHeader>
@@ -690,7 +690,7 @@ export function AdminBilling() {
                   <p className="text-sm text-muted-foreground">
                     Patient:{' '}
                     {`${detailInv.patient?.userId?.firstName ?? ''} ${detailInv.patient?.userId?.lastName ?? ''}`.trim() ||
-                      '—'}
+                      'â€”'}
                   </p>
                   <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted-foreground">
                     {detailInv.issuedDate && (
@@ -814,7 +814,7 @@ export function AdminBilling() {
                             </td>
                             <td className="py-2 pr-4 capitalize">{pmt.method}</td>
                             <td className="py-2 pr-4 text-muted-foreground">
-                              {pmt.reference ?? '—'}
+                              {pmt.reference ?? 'â€”'}
                             </td>
                             <td className="py-2 text-right font-medium">{fmt(pmt.amount)}</td>
                           </tr>

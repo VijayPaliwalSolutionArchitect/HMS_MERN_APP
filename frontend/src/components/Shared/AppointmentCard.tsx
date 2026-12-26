@@ -78,7 +78,7 @@ export function AppointmentCard({
               </span>
             </div>
 
-            <p className="font-semibold text-gray-900 dark:text-white">
+            <p className="font-semibold text-foreground">
               {appointmentDate} at {appointment.timeSlot}
             </p>
 

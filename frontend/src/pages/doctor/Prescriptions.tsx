@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
@@ -208,7 +208,7 @@ export function DoctorPrescriptions() {
       header: 'Patient',
       accessorKey: 'patientId',
       cell: (row) =>
-        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Date',
@@ -218,7 +218,7 @@ export function DoctorPrescriptions() {
     {
       header: 'Items',
       accessorKey: 'lineItems',
-      cell: (row) => row.lineItems.map((item) => item.drugName).join(', ') || '—',
+      cell: (row) => row.lineItems.map((item) => item.drugName).join(', ') || 'â€”',
     },
     {
       header: 'Status',
@@ -241,7 +241,7 @@ export function DoctorPrescriptions() {
       {/* Page heading */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Prescriptions</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Prescriptions</h1>
           <p className="text-muted-foreground">Manage and track prescriptions</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -298,7 +298,7 @@ export function DoctorPrescriptions() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -312,7 +312,7 @@ export function DoctorPrescriptions() {
               <Label>Prescribing doctor</Label>
               <p className="mt-1 text-sm text-muted-foreground">
                 {myDoctorProfileLoading
-                  ? 'Loading your profile…'
+                  ? 'Loading your profileâ€¦'
                   : myDoctorProfileId
                     ? `You (${authUser?.firstName ?? ''} ${authUser?.lastName ?? ''})`.trim() || 'Signed-in doctor'
                     : 'Could not resolve your doctor profile'}
@@ -361,7 +361,7 @@ export function DoctorPrescriptions() {
                           }}
                           className="mt-1"
                           disabled={drugsLoading}
-                          placeholder={drugsLoading ? 'Loading drugs…' : 'Select from catalog'}
+                          placeholder={drugsLoading ? 'Loading drugsâ€¦' : 'Select from catalog'}
                         >
                           {drugOptions.map((d) => (
                             <option key={d._id} value={d._id}>
@@ -456,7 +456,7 @@ export function DoctorPrescriptions() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Prescription Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -476,7 +476,7 @@ export function DoctorPrescriptions() {
                       <span>Date: {new Date(detailPrescription.createdAt).toLocaleDateString()}</span>
                       <span>
                         Patient:{' '}
-                        {`${detailPrescription.patientId?.userId?.firstName ?? ''} ${detailPrescription.patientId?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailPrescription.patientId?.userId?.firstName ?? ''} ${detailPrescription.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                     </div>
                   </div>
@@ -504,7 +504,7 @@ export function DoctorPrescriptions() {
                             <td className="py-2 pr-4">{item.dosage}</td>
                             <td className="py-2 pr-4">{item.frequency}</td>
                             <td className="py-2 pr-4">{item.duration}</td>
-                            <td className="py-2">{item.quantity ?? '—'}</td>
+                            <td className="py-2">{item.quantity ?? 'â€”'}</td>
                           </tr>
                         ))}
                       </tbody>

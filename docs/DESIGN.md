@@ -16,13 +16,16 @@ The color system is built on a single-hue green tonal ladder with high-contrast 
 - **Primary (Forest Green):** Structural anchors, primary actions, active sidebar states, and high-trust clinical headers.
 - **Secondary (Emerald):** Interactive highlights, positive clinical trends, appointment confirmations, and live operational badges.
 - **Tertiary (Sage Green):** Muted clinical tags, secondary navigation states, and calm supporting containers.
+- **Teal & Mint Glow (Gradient Layer):** `teal` (`#0F766E`) pairs with `emerald` (`#047857`) in linear gradients (`bg-gradient-to-r from-emerald to-teal`) for primary CTAs and featured KPI banners, while `mint-glow` (`#6EE7B7`) provides subtle low-opacity radial ambient glows behind hero headers in both light and dark modes.
 - **Functional Status:** Kept strictly separate from brand accents—crimson for critical lab alerts and errors, amber for low-stock warnings and pending orders, and emerald for normal/dispensed states.
 
 ```yaml
 colors:
   forest: "#0F5132"
   emerald: "#047857"
+  teal: "#0F766E"
   sage: "#52796F"
+  mint-glow: "#6EE7B7"
   light:
     primary: "#003820"
     on-primary: "#FFFFFF"
@@ -228,12 +231,12 @@ spacing:
 
 ## Elevation & Depth
 
-Hierarchy is conveyed through **tonal surface layering** paired with **crisp 1px low-contrast outlines** (`outline-variant`), avoiding heavy drop shadows that muddy data-dense clinical tables.
+Hierarchy is conveyed through **tonal surface layering** paired with **crisp 1px low-contrast outlines** (`outline-variant`), avoiding heavy drop shadows that muddy data-dense clinical tables. A futuristic clinical green-gradient layer adds depth to top-level headers and primary actions without compromising tabular legibility:
 
-- **Level 0 (Canvas Ground):** `surface` (`#EDFDF3` light / `#081610` dark) for the main workspace backdrop.
-- **Level 1 (Sidebar & Header Chrome):** `surface-container-low` (`#E7F8ED` light / `#111E18` dark) separated by a `1px` `outline-variant` border.
-- **Level 2 (Primary Cards & Data Tables):** `surface-container-lowest` (`#FFFFFF` light / `#04110B` dark) with a `1px` `outline-variant` border and subtle ambient shadow (`0 1px 2px rgba(17, 30, 24, 0.04)`).
-- **Level 3 (Interactive Hover & Popovers):** `surface-container` or `surface-container-high` with `1px` `outline` border on focus.
+- **Level 0 (Canvas Ground & Ambient Glow):** `surface` (`#EDFDF3` light / `#081610` dark) for the main workspace backdrop, accented with subtle low-opacity radial `mint-glow` / `emerald` ambient glows behind top header banners in both light and dark modes.
+- **Level 1 (Sidebar & Glassmorphic Header Banners):** `surface-container-low` (`#E7F8ED` light / `#111E18` dark) for the persistent sidebar, and translucent glassmorphic header banners (`bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low/80 backdrop-blur-md`) separated by a `1px` `outline-variant` border.
+- **Level 2 (Crisp Tabular Data Surfaces & Cards):** `surface-container-lowest` (`#FFFFFF` light / `#04110B` dark) with a `1px` `outline-variant` border and subtle ambient shadow (`0 1px 2px rgba(17, 30, 24, 0.04)`) so dense clinical tables and financial ledgers remain opaque and high-contrast.
+- **Level 3 (Primary Gradient CTAs & Interactive Hover):** Primary CTAs and featured KPI summary strips use an `emerald`-to-`teal` linear gradient (`bg-gradient-to-r from-emerald to-teal text-light-on-primary`), while secondary interactive surfaces step to `surface-container` or `surface-container-high`.
 
 ## Shapes
 

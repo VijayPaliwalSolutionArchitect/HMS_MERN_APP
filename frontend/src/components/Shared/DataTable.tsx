@@ -47,20 +47,28 @@ export function DataTable<T>({ data, columns, isLoading = false, emptyMessage }:
   }
 
   return (
-    <div className="rounded-md border">
+    <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden">
       <Table>
-        <TableHeader>
-          <TableRow>
+        <TableHeader className="bg-surface-low/90">
+          <TableRow className="hover:bg-transparent border-border">
             {columns.map((col) => (
-              <TableHead key={String(col.accessorKey)}>{col.header}</TableHead>
+              <TableHead
+                key={String(col.accessorKey)}
+                className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
+              >
+                {col.header}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
         <TableBody>
           {data.map((row, rowIdx) => (
-            <TableRow key={rowIdx}>
+            <TableRow
+              key={rowIdx}
+              className="border-border/60 transition-colors hover:bg-surface-container/45"
+            >
               {columns.map((col) => (
-                <TableCell key={String(col.accessorKey)}>
+                <TableCell key={String(col.accessorKey)} className="tabular-nums text-sm text-foreground">
                   {col.cell ? col.cell(row) : String(getCellValue(row, String(col.accessorKey)) ?? '')}
                 </TableCell>
               ))}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
@@ -69,7 +69,7 @@ export function DoctorSchedule() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Schedule</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">My Schedule</h1>
         <p className="text-muted-foreground">View and manage your appointments</p>
       </div>
 

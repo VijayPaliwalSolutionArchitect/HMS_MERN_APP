@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import api from '@/lib/api';
@@ -131,7 +131,7 @@ export function BookAppointment() {
   return (
     <div className="space-y-6 max-w-2xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Book an Appointment</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">Book an Appointment</h1>
         <p className="text-muted-foreground">Schedule a visit with one of our doctors</p>
       </div>
 
@@ -158,7 +158,7 @@ export function BookAppointment() {
             {s === 1 && 'Select Doctor'}
             {s === 2 && 'Choose Slot'}
             {s === 3 && 'Confirm'}
-            {s < 3 && <span className="mx-1 text-muted-foreground">›</span>}
+            {s < 3 && <span className="mx-1 text-muted-foreground">â€º</span>}
           </div>
         ))}
       </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -68,12 +68,12 @@ export function PatientDocuments() {
       header: 'Issued By',
       accessorKey: 'issuedBy',
       cell: (row) =>
-        `${row.issuedBy?.userId?.firstName ?? ''} ${row.issuedBy?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.issuedBy?.userId?.firstName ?? ''} ${row.issuedBy?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Issued At',
       accessorKey: 'issuedAt',
-      cell: (row) => (row.issuedAt ? new Date(row.issuedAt).toLocaleDateString() : '—'),
+      cell: (row) => (row.issuedAt ? new Date(row.issuedAt).toLocaleDateString() : 'â€”'),
     },
     {
       header: 'Status',
@@ -106,7 +106,7 @@ export function PatientDocuments() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Documents</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">My Documents</h1>
         <p className="text-muted-foreground">View your issued medical documents</p>
       </div>
 
@@ -150,7 +150,7 @@ export function PatientDocuments() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Document Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -173,7 +173,7 @@ export function PatientDocuments() {
                       <span>Created: {new Date(detailDocument.createdAt).toLocaleDateString()}</span>
                       <span>
                         Doctor:{' '}
-                        {`${detailDocument.issuedBy?.userId?.firstName ?? ''} ${detailDocument.issuedBy?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailDocument.issuedBy?.userId?.firstName ?? ''} ${detailDocument.issuedBy?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                     </div>
                   </div>

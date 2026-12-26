@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { DataTable, ColumnDef } from '@/components/Shared/DataTable';
@@ -75,7 +75,7 @@ const columns: ColumnDef<StaffEntry>[] = [
     header: 'Staff ID',
     accessorKey: 'profile',
     cell: (row) =>
-      row.profile.doctorId ?? row.profile.nurseId ?? row.profile.receptionistId ?? '—',
+      row.profile.doctorId ?? row.profile.nurseId ?? row.profile.receptionistId ?? 'â€”',
   },
   {
     header: 'Name',
@@ -93,17 +93,17 @@ const columns: ColumnDef<StaffEntry>[] = [
   {
     header: 'Specialization',
     accessorKey: 'profile.specialization',
-    cell: (row) => row.profile.specialization ?? '—',
+    cell: (row) => row.profile.specialization ?? 'â€”',
   },
   {
     header: 'Department',
     accessorKey: 'profile.department',
-    cell: (row) => row.profile.department?.name ?? '—',
+    cell: (row) => row.profile.department?.name ?? 'â€”',
   },
   {
     header: 'Email',
     accessorKey: 'profile.userId.email',
-    cell: (row) => row.profile.userId?.email ?? '—',
+    cell: (row) => row.profile.userId?.email ?? 'â€”',
   },
   {
     header: 'Status',
@@ -185,7 +185,7 @@ export function AdminStaff() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Staff</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Staff</h1>
           <p className="text-muted-foreground">Manage hospital staff members</p>
         </div>
         <Button onClick={() => setModalOpen(true)}>Add Staff</Button>
@@ -206,7 +206,7 @@ export function AdminStaff() {
           {meta && meta.totalPages > 1 && (
             <div className="flex items-center justify-between mt-4">
               <p className="text-sm text-muted-foreground">
-                Page {meta.page} of {meta.totalPages} — {meta.total} total staff
+                Page {meta.page} of {meta.totalPages} â€” {meta.total} total staff
               </p>
               <div className="flex gap-2">
                 <Button

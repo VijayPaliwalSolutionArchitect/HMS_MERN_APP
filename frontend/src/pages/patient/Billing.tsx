@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import api from '@/lib/api';
@@ -70,7 +70,7 @@ export function PatientBilling() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Bills</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">My Bills</h1>
         <p className="text-muted-foreground">View and track your invoices and payments</p>
       </div>
 
@@ -134,7 +134,7 @@ export function PatientBilling() {
                         const date = new Date(dateStr).toLocaleDateString();
                         return (
                           <tr key={inv._id} className="hover:bg-muted/50 transition-colors">
-                            <td className="py-3 pr-4 font-medium text-gray-900 dark:text-white">
+                            <td className="py-3 pr-4 font-medium text-foreground">
                               {inv.invoiceId}
                             </td>
                             <td className="py-3 pr-4 text-muted-foreground">{date}</td>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
@@ -316,13 +316,13 @@ export function AdminLabManagement() {
       header: 'Patient',
       accessorKey: 'patient',
       cell: (row) =>
-        `${row.patient?.userId?.firstName ?? ''} ${row.patient?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patient?.userId?.firstName ?? ''} ${row.patient?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Doctor',
       accessorKey: 'doctor',
       cell: (row) =>
-        `${row.doctor?.userId?.firstName ?? ''} ${row.doctor?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.doctor?.userId?.firstName ?? ''} ${row.doctor?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Date',
@@ -371,7 +371,7 @@ export function AdminLabManagement() {
       {/* Page heading */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Lab Management</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Lab Management</h1>
           <p className="text-muted-foreground">Manage lab orders and diagnostic results</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -415,7 +415,7 @@ export function AdminLabManagement() {
               {meta && meta.totalPages > 1 && (
                 <div className="flex items-center justify-between mt-4">
                   <p className="text-sm text-muted-foreground">
-                    Page {meta.page} of {meta.totalPages} — {meta.total} total orders
+                    Page {meta.page} of {meta.totalPages} â€” {meta.total} total orders
                   </p>
                   <div className="flex gap-2">
                     <Button
@@ -442,7 +442,7 @@ export function AdminLabManagement() {
         </CardContent>
       </Card>
 
-      {/* ── Create Order Dialog ── */}
+      {/* â”€â”€ Create Order Dialog â”€â”€ */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-2xl" onClose={() => setCreateOpen(false)}>
           <DialogHeader>
@@ -458,7 +458,7 @@ export function AdminLabManagement() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -476,7 +476,7 @@ export function AdminLabManagement() {
                 onChange={(e) => setDoctorId(e.target.value)}
                 className="mt-1"
                 disabled={doctorsLoading}
-                placeholder={doctorsLoading ? 'Loading doctors…' : 'Select a doctor'}
+                placeholder={doctorsLoading ? 'Loading doctorsâ€¦' : 'Select a doctor'}
               >
                 {doctorOptions.map((d) => (
                   <option key={d._id} value={d._id}>
@@ -516,7 +516,7 @@ export function AdminLabManagement() {
                         size="sm"
                         onClick={() => removeTest(i)}
                       >
-                        ✕
+                        âœ•
                       </Button>
                     )}
                   </div>
@@ -562,7 +562,7 @@ export function AdminLabManagement() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Update Status Dialog ── */}
+      {/* â”€â”€ Update Status Dialog â”€â”€ */}
       <Dialog open={updateStatusOpen} onOpenChange={(open) => { if (!open) { setUpdateStatusOpen(false); setTargetOrderId(null); } }}>
         <DialogContent onClose={() => { setUpdateStatusOpen(false); setTargetOrderId(null); }}>
           <DialogHeader>
@@ -604,7 +604,7 @@ export function AdminLabManagement() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Enter Results Dialog ── */}
+      {/* â”€â”€ Enter Results Dialog â”€â”€ */}
       <Dialog open={enterResultsOpen} onOpenChange={(open) => { if (!open) { setEnterResultsOpen(false); setTargetOrderId(null); } }}>
         <DialogContent className="max-w-3xl" onClose={() => { setEnterResultsOpen(false); setTargetOrderId(null); }}>
           <DialogHeader>
@@ -625,7 +625,7 @@ export function AdminLabManagement() {
                 onChange={(e) => setTechnicianId(e.target.value)}
                 disabled={nursesLoading}
               >
-                <option value="">— None —</option>
+                <option value="">â€” None â€”</option>
                 {nurseOptions.map((n) => {
                   const uid = nurseStaffUserId(n);
                   if (!uid) return null;
@@ -743,7 +743,7 @@ export function AdminLabManagement() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Detail Dialog ── */}
+      {/* â”€â”€ Detail Dialog â”€â”€ */}
       <Dialog open={!!detailOrderId} onOpenChange={(open) => { if (!open) closeDetail(); }}>
         <DialogContent className="max-w-2xl" onClose={closeDetail}>
           <DialogHeader>
@@ -764,11 +764,11 @@ export function AdminLabManagement() {
                   <p className="text-lg font-semibold">{detailOrder.orderId}</p>
                   <p className="text-sm text-muted-foreground">
                     Patient:{' '}
-                    {`${detailOrder.patient?.userId?.firstName ?? ''} ${detailOrder.patient?.userId?.lastName ?? ''}`.trim() || '—'}
+                    {`${detailOrder.patient?.userId?.firstName ?? ''} ${detailOrder.patient?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Doctor:{' '}
-                    {`${detailOrder.doctor?.userId?.firstName ?? ''} ${detailOrder.doctor?.userId?.lastName ?? ''}`.trim() || '—'}
+                    {`${detailOrder.doctor?.userId?.firstName ?? ''} ${detailOrder.doctor?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                   </p>
                   <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted-foreground">
                     <span>Date: {new Date(detailOrder.orderedAt ?? detailOrder.createdAt).toLocaleDateString()}</span>
@@ -831,10 +831,10 @@ export function AdminLabManagement() {
                                 {r.value}
                                 {r.unit && <span className="ml-1 text-muted-foreground">{r.unit}</span>}
                               </td>
-                              <td className="py-2 pr-4 text-muted-foreground">{r.referenceRange ?? '—'}</td>
+                              <td className="py-2 pr-4 text-muted-foreground">{r.referenceRange ?? 'â€”'}</td>
                               <td className="py-2">
                                 {r.isNormal === undefined ? (
-                                  <span className="text-muted-foreground">—</span>
+                                  <span className="text-muted-foreground">â€”</span>
                                 ) : r.isNormal ? (
                                   <span className="text-green-600 font-medium">Normal</span>
                                 ) : (

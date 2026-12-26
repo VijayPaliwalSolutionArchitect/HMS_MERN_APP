@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+﻿import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import api from '@/lib/api';
@@ -30,7 +30,7 @@ function LoadingSkeleton() {
 function ErrorState({ message }: { message: string }) {
   return (
     <div className="text-center py-16 space-y-3">
-      <p className="text-lg font-medium text-gray-900 dark:text-white">{message}</p>
+      <p className="text-lg font-medium text-foreground">{message}</p>
       <Link
         to="/patient/lab"
         className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
@@ -185,11 +185,11 @@ export function PatientLabResultDetail() {
                             )}
                           </td>
                           <td className="py-2 pr-4 text-muted-foreground">
-                            {r.referenceRange ?? '—'}
+                            {r.referenceRange ?? 'â€”'}
                           </td>
                           <td className="py-2">
                             {r.isNormal === undefined ? (
-                              <span className="text-muted-foreground">—</span>
+                              <span className="text-muted-foreground">â€”</span>
                             ) : r.isNormal ? (
                               <span className="text-green-600 font-medium">Normal</span>
                             ) : (
@@ -217,7 +217,7 @@ export function PatientLabResultDetail() {
                     <dt className="text-muted-foreground">Technician</dt>
                     <dd>
                       {result.technician.firstName ?? ''} {result.technician.lastName ?? ''}
-                      {!result.technician.firstName && !result.technician.lastName && '—'}
+                      {!result.technician.firstName && !result.technician.lastName && 'â€”'}
                     </dd>
                   </div>
                 )}

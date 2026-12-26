@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import api from '@/lib/api';
@@ -89,7 +89,7 @@ export function PatientAppointments() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Appointments</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">My Appointments</h1>
           <p className="text-muted-foreground">View and manage your appointments</p>
         </div>
         <Link

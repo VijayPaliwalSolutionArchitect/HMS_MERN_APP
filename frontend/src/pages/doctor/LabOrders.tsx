@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
@@ -193,7 +193,7 @@ export function DoctorLabOrders() {
       header: 'Patient',
       accessorKey: 'patient',
       cell: (row) =>
-        `${row.patient?.userId?.firstName ?? ''} ${row.patient?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patient?.userId?.firstName ?? ''} ${row.patient?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Date',
@@ -203,7 +203,7 @@ export function DoctorLabOrders() {
     {
       header: 'Tests',
       accessorKey: 'tests',
-      cell: (row) => row.tests.map((t: ILabTestItem) => t.name).join(', ') || '—',
+      cell: (row) => row.tests.map((t: ILabTestItem) => t.name).join(', ') || 'â€”',
     },
     {
       header: 'Priority',
@@ -231,7 +231,7 @@ export function DoctorLabOrders() {
       {/* Page heading */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Lab Orders</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Lab Orders</h1>
           <p className="text-muted-foreground">Manage and track lab orders</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -272,7 +272,7 @@ export function DoctorLabOrders() {
         </CardContent>
       </Card>
 
-      {/* ── Create Order Dialog ── */}
+      {/* â”€â”€ Create Order Dialog â”€â”€ */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-2xl" onClose={() => setCreateOpen(false)}>
           <DialogHeader>
@@ -288,7 +288,7 @@ export function DoctorLabOrders() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -302,7 +302,7 @@ export function DoctorLabOrders() {
               <Label>Ordering doctor</Label>
               <p className="mt-1 text-sm text-muted-foreground">
                 {myDoctorProfileLoading
-                  ? 'Loading your profile…'
+                  ? 'Loading your profileâ€¦'
                   : myDoctorProfileId
                     ? `You (${authUser?.firstName ?? ''} ${authUser?.lastName ?? ''})`.trim() || 'Signed-in doctor'
                     : 'Could not resolve your doctor profile'}
@@ -339,7 +339,7 @@ export function DoctorLabOrders() {
                         size="sm"
                         onClick={() => removeTest(i)}
                       >
-                        ✕
+                        âœ•
                       </Button>
                     )}
                   </div>
@@ -388,14 +388,14 @@ export function DoctorLabOrders() {
         </DialogContent>
       </Dialog>
 
-      {/* ── Detail Panel (inline) ── */}
+      {/* â”€â”€ Detail Panel (inline) â”€â”€ */}
       {detailOrderId && (
         <Card className="mt-6">
           <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Lab Order Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailOrderId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -473,10 +473,10 @@ export function DoctorLabOrders() {
                                   {r.value}
                                   {r.unit && <span className="ml-1 text-muted-foreground">{r.unit}</span>}
                                 </td>
-                                <td className="py-2 pr-4 text-muted-foreground">{r.referenceRange ?? '—'}</td>
+                                <td className="py-2 pr-4 text-muted-foreground">{r.referenceRange ?? 'â€”'}</td>
                                 <td className="py-2">
                                   {r.isNormal === undefined ? (
-                                    <span className="text-muted-foreground">—</span>
+                                    <span className="text-muted-foreground">â€”</span>
                                   ) : r.isNormal ? (
                                     <span className="text-green-600 font-medium">Normal</span>
                                   ) : (

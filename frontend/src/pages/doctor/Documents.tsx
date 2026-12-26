@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
@@ -161,7 +161,7 @@ export function DoctorDocuments() {
       header: 'Patient',
       accessorKey: 'patientId',
       cell: (row) =>
-        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Created',
@@ -199,7 +199,7 @@ export function DoctorDocuments() {
     <div className="space-y-6">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Documents</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Documents</h1>
           <p className="text-muted-foreground">Create and manage patient documents</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -256,7 +256,7 @@ export function DoctorDocuments() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -270,7 +270,7 @@ export function DoctorDocuments() {
               <Label>Issuing doctor</Label>
               <p className="mt-1 text-sm text-muted-foreground">
                 {myDoctorProfileLoading
-                  ? 'Loading your profile…'
+                  ? 'Loading your profileâ€¦'
                   : myDoctorProfileId
                     ? `You (${authUser?.firstName ?? ''} ${authUser?.lastName ?? ''})`.trim() || 'Signed-in doctor'
                     : 'Could not resolve your doctor profile'}
@@ -349,7 +349,7 @@ export function DoctorDocuments() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Document Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -372,7 +372,7 @@ export function DoctorDocuments() {
                       <span>Created: {new Date(detailDocument.createdAt).toLocaleDateString()}</span>
                       <span>
                         Patient:{' '}
-                        {`${detailDocument.patientId?.userId?.firstName ?? ''} ${detailDocument.patientId?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailDocument.patientId?.userId?.firstName ?? ''} ${detailDocument.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                     </div>
                   </div>

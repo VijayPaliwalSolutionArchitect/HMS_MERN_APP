@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
@@ -57,7 +57,7 @@ function getPatientName(a: Appointment): string {
 function getDoctorMeta(a: Appointment): string {
   const u = a.doctor?.userId;
   const spec = a.doctor?.specialization ?? '';
-  return u ? `${spec} · Dr. ${u.firstName ?? ''} ${u.lastName ?? ''}`.trim() : spec;
+  return u ? `${spec} Â· Dr. ${u.firstName ?? ''} ${u.lastName ?? ''}`.trim() : spec;
 }
 
 export function AdminDashboard() {
@@ -105,12 +105,12 @@ export function AdminDashboard() {
 
   const alerts = [
     ...(pendingLabs.filter((l: LabOrder) => l.priority === 'urgent').slice(0, 1).map((l: LabOrder) => ({
-      dotColor: '#ef4444', text: `Critical lab result — Patient ${l.patient?.patientId || 'unknown'}`, time: new Date(l.createdAt ?? '').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+      dotColor: '#ef4444', text: `Critical lab result â€” Patient ${l.patient?.patientId || 'unknown'}`, time: new Date(l.createdAt ?? '').toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
     }))),
     ...(lowStockQ.data?.data?.slice(0, 1).map((item: InventoryItem) => ({
       dotColor: '#f59e0b', text: `Low stock: ${item.name}`, time: 'Now'
     })) || []),
-    { dotColor: '#22c55e', text: 'Invoice paid — INV-0108', time: '2h ago' },
+    { dotColor: '#22c55e', text: 'Invoice paid â€” INV-0108', time: '2h ago' },
   ].slice(0, 3);
 
   return (
@@ -122,14 +122,14 @@ export function AdminDashboard() {
             {greetingByHour()}, {user?.firstName}
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            {dateLabel} · SHIVAM ITCS Command-Center
+            {dateLabel} Â· SHIVAM ITCS Command-Center
           </p>
         </div>
         <Link
           to="/admin/analytics"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-foreground bg-primary hover:bg-secondary px-4 py-2 rounded-lg transition-colors"
         >
-          <span>View Analytics →</span>
+          <span>View Analytics â†’</span>
         </Link>
       </div>
 
@@ -137,27 +137,27 @@ export function AdminDashboard() {
       <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StaggerItem>
           <KpiCard
-            title="Total Patients"     value={patientsQ.isLoading ? '…' : patientsQ.isError ? '—' : totalPatients.toLocaleString()}
+            title="Total Patients"     value={patientsQ.isLoading ? 'â€¦' : patientsQ.isError ? 'â€”' : totalPatients.toLocaleString()}
             trend="12% this month"     trendDir="up"
-            color="blue"              icon="🏥"
+            color="blue"              icon="ðŸ¥"
             sparklineData={PATIENT_SPARK}
             isLoading={patientsQ.isLoading}
           />
         </StaggerItem>
         <StaggerItem>
           <KpiCard
-            title="Appointments Today" value={apptQ.isLoading ? '…' : todayAppts.length}
+            title="Appointments Today" value={apptQ.isLoading ? 'â€¦' : todayAppts.length}
             trend={`${todayAppts.filter(a => a.status === 'scheduled').length} pending`} trendDir="neutral"
-            color="green"             icon="📅"
+            color="green"             icon="ðŸ“…"
             sparklineData={APPT_SPARK}
             isLoading={apptQ.isLoading}
           />
         </StaggerItem>
         <StaggerItem>
           <KpiCard
-            title="Revenue (MTD)"      value={revenueQ.isLoading ? '…' : revenueQ.isError ? '—' : `$${((revenueQ.data?.revenue || 0) / 1000).toFixed(1)}K`}
+            title="Revenue (MTD)"      value={revenueQ.isLoading ? 'â€¦' : revenueQ.isError ? 'â€”' : `$${((revenueQ.data?.revenue || 0) / 1000).toFixed(1)}K`}
             trend="8.2% vs last month" trendDir="up"
-            color="amber"             icon="💰"
+            color="amber"             icon="ðŸ’°"
             sparklineData={REVENUE_SPARK}
             isLoading={revenueQ.isLoading}
           />
@@ -166,7 +166,7 @@ export function AdminDashboard() {
           <KpiCard
             title="Staff on Duty"      value="32"
             trend="4 on leave"         trendDir="neutral"
-            color="purple"            icon="👥"
+            color="purple"            icon="ðŸ‘¥"
             sparklineData={STAFF_SPARK}
           />
         </StaggerItem>
@@ -189,20 +189,20 @@ export function AdminDashboard() {
                 ))}
               </div>
               <Link to="/admin/patients" className="text-xs font-bold text-primary hover:underline">
-                View all →
+                View all â†’
               </Link>
             </div>
           </div>
-          <div className="px-4 divide-y divide-slate-50">
+          <div className="px-4 divide-y divide-border/60">
             {apptTab === 'today' && (
               <>
                 {apptQ.isLoading && (
                   <div className="space-y-3 py-3">
-                    {[1,2,3].map(i => <div key={i} className="h-9 bg-slate-100 rounded-lg animate-pulse" />)}
+                    {[1,2,3].map(i => <div key={i} className="h-9 bg-surface-container rounded-lg animate-pulse" />)}
                   </div>
                 )}
                 {!apptQ.isLoading && todayAppts.length === 0 && (
-                  <p className="text-[12px] text-slate-400 py-6 text-center">No appointments scheduled today</p>
+                  <p className="text-[12px] text-muted-foreground py-6 text-center">No appointments scheduled today</p>
                 )}
                 {todayAppts.map(appt => (
                   <AppointmentRow
@@ -210,7 +210,7 @@ export function AdminDashboard() {
                     initials={getInitials(appt)}
                     name={getPatientName(appt)}
                     meta={getDoctorMeta(appt)}
-                    time={appt.timeSlot ?? '—'}
+                    time={appt.timeSlot ?? 'â€”'}
                     status={appt.status ?? 'scheduled'}
                   />
                 ))}
@@ -220,11 +220,11 @@ export function AdminDashboard() {
               <>
                 {upcomingQ.isLoading && (
                   <div className="space-y-3 py-3">
-                    {[1,2,3].map(i => <div key={i} className="h-9 bg-slate-100 rounded-lg animate-pulse" />)}
+                    {[1,2,3].map(i => <div key={i} className="h-9 bg-surface-container rounded-lg animate-pulse" />)}
                   </div>
                 )}
                 {!upcomingQ.isLoading && upcomingAppts.length === 0 && (
-                  <p className="text-[12px] text-slate-400 py-6 text-center">No upcoming appointments</p>
+                  <p className="text-[12px] text-muted-foreground py-6 text-center">No upcoming appointments</p>
                 )}
                 {upcomingAppts.map(appt => (
                   <AppointmentRow
@@ -232,7 +232,7 @@ export function AdminDashboard() {
                     initials={getInitials(appt)}
                     name={getPatientName(appt)}
                     meta={getDoctorMeta(appt)}
-                    time={appt.timeSlot ?? '—'}
+                    time={appt.timeSlot ?? 'â€”'}
                     status={appt.status ?? 'scheduled'}
                   />
                 ))}
@@ -248,10 +248,10 @@ export function AdminDashboard() {
             <h2 className="text-sm font-bold text-foreground mb-3">Quick Actions</h2>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { icon: '👤', label: 'New Patient',   sub: 'Register',      to: '/admin/patients' },
-                { icon: '📅', label: 'Book Appointment', sub: 'Schedule visit', to: '/admin/billing' },
-                { icon: '💰', label: 'Billing',       sub: 'Manage bills',  to: '/admin/billing' },
-                { icon: '👥', label: 'Staff',         sub: 'Manage team',   to: '/admin/staff' },
+                { icon: 'ðŸ‘¤', label: 'New Patient',   sub: 'Register',      to: '/admin/patients' },
+                { icon: 'ðŸ“…', label: 'Book Appointment', sub: 'Schedule visit', to: '/admin/billing' },
+                { icon: 'ðŸ’°', label: 'Billing',       sub: 'Manage bills',  to: '/admin/billing' },
+                { icon: 'ðŸ‘¥', label: 'Staff',         sub: 'Manage team',   to: '/admin/staff' },
               ].map(({ icon, label, sub, to }) => (
                 <Link
                   key={label} to={to}
@@ -279,12 +279,12 @@ export function AdminDashboard() {
         </div>
       </div>
 
-      {/* Bottom grid — department load + pending labs */}
+      {/* Bottom grid â€” department load + pending labs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-card rounded-xl border border-border shadow-sm p-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-foreground">Department Load</h2>
-            <Link to="/admin/analytics" className="text-xs text-primary hover:underline font-bold">View report →</Link>
+            <Link to="/admin/analytics" className="text-xs text-primary hover:underline font-bold">View report â†’</Link>
           </div>
           {DEPT_STATS.map(d => (
             <StatBar key={d.label} label={d.label} value={d.value} max={100} color={d.color} />
@@ -294,32 +294,32 @@ export function AdminDashboard() {
         <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-border">
             <h2 className="text-sm font-bold text-foreground">Pending Lab Orders</h2>
-            <Link to="/admin/lab" className="text-xs text-primary hover:underline font-bold">View all →</Link>
+            <Link to="/admin/lab" className="text-xs text-primary hover:underline font-bold">View all â†’</Link>
           </div>
-          <div className="px-4 divide-y divide-slate-50">
+          <div className="px-4 divide-y divide-border/60">
             {labQ.isLoading && (
               <div className="space-y-2 py-3">
-                {[1,2,3].map(i => <div key={i} className="h-7 bg-slate-100 rounded animate-pulse" />)}
+                {[1,2,3].map(i => <div key={i} className="h-7 bg-surface-container rounded animate-pulse" />)}
               </div>
             )}
             {labQ.isError && <p className="text-sm text-red-500 px-4 py-2">Failed to load lab orders</p>}
             {!labQ.isLoading && pendingLabs.length === 0 && (
-              <p className="text-[12px] text-slate-400 py-6 text-center">No pending lab orders</p>
+              <p className="text-[12px] text-muted-foreground py-6 text-center">No pending lab orders</p>
             )}
             {pendingLabs.map(lab => {
               const patName = lab.patient?.userId
                 ? `${lab.patient.userId.firstName ?? ''} ${lab.patient.userId.lastName ?? ''}`.trim()
-                : lab.patient?.patientId ?? '—';
+                : lab.patient?.patientId ?? 'â€”';
               const docName = lab.doctor?.userId
                 ? `Dr. ${lab.doctor.userId.firstName ?? ''} ${lab.doctor.userId.lastName ?? ''}`.trim()
                 : 'Unknown';
               const createdLabel = lab.createdAt
-                ? new Date(lab.createdAt).toLocaleDateString() : '—';
+                ? new Date(lab.createdAt).toLocaleDateString() : 'â€”';
               return (
                 <div key={lab._id} className="flex items-center gap-3 py-2.5">
                   <div className="flex-1 min-w-0">
-                    <p className="text-[11px] font-semibold text-slate-800 truncate">{lab.testName ?? lab.orderId ?? '—'}</p>
-                    <p className="text-[10px] text-slate-400 truncate">{patName} · {docName} · {createdLabel}</p>
+                    <p className="text-[11px] font-semibold text-foreground truncate">{lab.testName ?? lab.orderId ?? 'â€”'}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">{patName} Â· {docName} Â· {createdLabel}</p>
                   </div>
                   <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
                     lab.priority === 'urgent' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'

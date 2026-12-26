@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import {
@@ -202,13 +202,13 @@ export function AdminDocumentManagement() {
       header: 'Patient',
       accessorKey: 'patientId',
       cell: (row) =>
-        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Doctor',
       accessorKey: 'issuedBy',
       cell: (row) =>
-        `${row.issuedBy?.userId?.firstName ?? ''} ${row.issuedBy?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.issuedBy?.userId?.firstName ?? ''} ${row.issuedBy?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Created',
@@ -255,7 +255,7 @@ export function AdminDocumentManagement() {
     <div className="space-y-6">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Document Management</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Document Management</h1>
           <p className="text-muted-foreground">Manage all patient documents</p>
         </div>
         <Button onClick={() => { setCreateOpen(true); resetCreateForm(); }}>
@@ -303,7 +303,7 @@ export function AdminDocumentManagement() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Document Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -326,11 +326,11 @@ export function AdminDocumentManagement() {
                       <span>Created: {new Date(detailDocument.createdAt).toLocaleDateString()}</span>
                       <span>
                         Patient:{' '}
-                        {`${detailDocument.patientId?.userId?.firstName ?? ''} ${detailDocument.patientId?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailDocument.patientId?.userId?.firstName ?? ''} ${detailDocument.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                       <span>
                         Doctor:{' '}
-                        {`${detailDocument.issuedBy?.userId?.firstName ?? ''} ${detailDocument.issuedBy?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailDocument.issuedBy?.userId?.firstName ?? ''} ${detailDocument.issuedBy?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export function AdminDocumentManagement() {
                 onChange={(e) => setPatientId(e.target.value)}
                 className="mt-1"
                 disabled={patientsLoading}
-                placeholder={patientsLoading ? 'Loading patients…' : 'Select a patient'}
+                placeholder={patientsLoading ? 'Loading patientsâ€¦' : 'Select a patient'}
               >
                 {patientOptions.map((p) => (
                   <option key={p._id} value={p._id}>
@@ -461,7 +461,7 @@ export function AdminDocumentManagement() {
                 onChange={(e) => setIssuedBy(e.target.value)}
                 className="mt-1"
                 disabled={doctorsLoading}
-                placeholder={doctorsLoading ? 'Loading doctors…' : 'Select a doctor'}
+                placeholder={doctorsLoading ? 'Loading doctorsâ€¦' : 'Select a doctor'}
               >
                 {doctorOptions.map((d) => (
                   <option key={d._id} value={d._id}>

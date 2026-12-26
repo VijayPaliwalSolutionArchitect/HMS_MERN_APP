@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -238,7 +238,7 @@ export function AdminInventoryManagement() {
       header: 'Expiry Date',
       accessorKey: 'expiryDate',
       cell: (row) =>
-        row.expiryDate ? new Date(row.expiryDate).toLocaleDateString() : '—',
+        row.expiryDate ? new Date(row.expiryDate).toLocaleDateString() : 'â€”',
     },
     {
       header: 'Actions',
@@ -284,18 +284,18 @@ export function AdminInventoryManagement() {
     {
       header: 'Change',
       accessorKey: 'previousQuantity',
-      cell: (row) => `${row.previousQuantity} → ${row.newQuantity}`,
+      cell: (row) => `${row.previousQuantity} â†’ ${row.newQuantity}`,
     },
     {
       header: 'Reason',
       accessorKey: 'reason',
-      cell: (row) => row.reason ?? '—',
+      cell: (row) => row.reason ?? 'â€”',
     },
     {
       header: 'Performed By',
       accessorKey: 'performedBy',
       cell: (row) =>
-        `${row.performedBy?.firstName ?? ''} ${row.performedBy?.lastName ?? ''}`.trim() || '—',
+        `${row.performedBy?.firstName ?? ''} ${row.performedBy?.lastName ?? ''}`.trim() || 'â€”',
     },
   ];
 
@@ -314,7 +314,7 @@ export function AdminInventoryManagement() {
     {
       header: 'Change',
       accessorKey: 'previousQuantity',
-      cell: (row) => `${row.previousQuantity} → ${row.newQuantity}`,
+      cell: (row) => `${row.previousQuantity} â†’ ${row.newQuantity}`,
     },
     {
       header: 'Qty',
@@ -323,13 +323,13 @@ export function AdminInventoryManagement() {
     {
       header: 'Reason',
       accessorKey: 'reason',
-      cell: (row) => row.reason ?? '—',
+      cell: (row) => row.reason ?? 'â€”',
     },
     {
       header: 'Performed By',
       accessorKey: 'performedBy',
       cell: (row) =>
-        `${row.performedBy?.firstName ?? ''} ${row.performedBy?.lastName ?? ''}`.trim() || '—',
+        `${row.performedBy?.firstName ?? ''} ${row.performedBy?.lastName ?? ''}`.trim() || 'â€”',
     },
   ];
 
@@ -337,7 +337,7 @@ export function AdminInventoryManagement() {
     <div className="space-y-6">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Inventory Management</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Inventory Management</h1>
           <p className="text-muted-foreground">Manage medical supplies and stock levels</p>
         </div>
         {activeTab === 'items' && (
@@ -419,7 +419,7 @@ export function AdminInventoryManagement() {
                   <div className="mt-4 border rounded-md p-4 bg-muted/30">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="text-sm font-semibold">
-                        Movement History — {items.find((i) => i._id === expandedItemId)?.name ?? ''}
+                        Movement History â€” {items.find((i) => i._id === expandedItemId)?.name ?? ''}
                       </h3>
                       <Button variant="outline" size="sm" onClick={() => setExpandedItemId(null)}>
                         Close
@@ -588,7 +588,7 @@ export function AdminInventoryManagement() {
       <Dialog open={adjustOpen} onOpenChange={setAdjustOpen}>
         <DialogContent className="max-w-sm" onClose={() => setAdjustOpen(false)}>
           <DialogHeader>
-            <DialogTitle>Adjust Stock — {selectedItem?.name}</DialogTitle>
+            <DialogTitle>Adjust Stock â€” {selectedItem?.name}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">

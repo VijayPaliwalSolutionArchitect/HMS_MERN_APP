@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import api from '@/lib/api';
@@ -69,7 +69,7 @@ export function PatientLabResults() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Lab Results</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">My Lab Results</h1>
         <p className="text-muted-foreground">View your lab orders and test results</p>
       </div>
 
@@ -131,12 +131,12 @@ export function PatientLabResults() {
                         const testNames = order.tests.map((t) => t.name).join(', ');
                         return (
                           <tr key={order._id} className="hover:bg-muted/50 transition-colors">
-                            <td className="py-3 pr-4 font-medium text-gray-900 dark:text-white">
+                            <td className="py-3 pr-4 font-medium text-foreground">
                               {order.orderId}
                             </td>
                             <td className="py-3 pr-4 text-muted-foreground">{date}</td>
                             <td className="py-3 pr-4 max-w-xs truncate" title={testNames}>
-                              {testNames || '—'}
+                              {testNames || 'â€”'}
                             </td>
                             <td className="py-3 pr-4">
                               <StatusBadge status={order.priority} />

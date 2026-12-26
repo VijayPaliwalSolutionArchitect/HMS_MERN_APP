@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+﻿import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -80,7 +80,7 @@ export function AdminAnalytics() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Analytics</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">Analytics</h1>
         <p className="text-muted-foreground">Hospital performance overview</p>
       </div>
 

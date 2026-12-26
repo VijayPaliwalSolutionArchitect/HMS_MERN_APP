@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { useAppSelector } from '@/store/hooks';
@@ -54,12 +54,12 @@ const columns: ColumnDef<PatientRecord>[] = [
   {
     header: 'Blood Group',
     accessorKey: 'bloodGroup',
-    cell: (row) => row.bloodGroup ?? '—',
+    cell: (row) => row.bloodGroup ?? 'â€”',
   },
   {
     header: 'Email',
     accessorKey: 'userId.email',
-    cell: (row) => row.userId?.email ?? '—',
+    cell: (row) => row.userId?.email ?? 'â€”',
   },
   {
     header: 'Status',
@@ -171,7 +171,7 @@ export function AdminPatients() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Patients</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Patients</h1>
           <p className="text-muted-foreground">Manage and view all patient records</p>
         </div>
         {canRegisterPatient && (
@@ -212,7 +212,7 @@ export function AdminPatients() {
           {meta && meta.totalPages > 1 && (
             <div className="flex items-center justify-between mt-4">
               <p className="text-sm text-muted-foreground">
-                Page {meta.page} of {meta.totalPages} — {meta.total} total patients
+                Page {meta.page} of {meta.totalPages} â€” {meta.total} total patients
               </p>
               <div className="flex gap-2">
                 <Button
@@ -305,7 +305,7 @@ export function AdminPatients() {
             <div>
               <Label htmlFor="gen">Gender (optional)</Label>
               <Select id="gen" value={gender} onChange={(e) => setGender(e.target.value as typeof gender)} className="mt-1">
-                <option value="">—</option>
+                <option value="">â€”</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="other">Other</option>
@@ -314,7 +314,7 @@ export function AdminPatients() {
             <div>
               <Label htmlFor="bg">Blood group (optional)</Label>
               <Select id="bg" value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)} className="mt-1">
-                <option value="">—</option>
+                <option value="">â€”</option>
                 {BLOOD_GROUPS.map((g) => (
                   <option key={g} value={g}>
                     {g}
@@ -329,7 +329,7 @@ export function AdminPatients() {
               Cancel
             </Button>
             <Button onClick={handleCreateSubmit} disabled={createMutation.isPending}>
-              {createMutation.isPending ? 'Saving…' : 'Create patient'}
+              {createMutation.isPending ? 'Savingâ€¦' : 'Create patient'}
             </Button>
           </DialogFooter>
         </DialogContent>

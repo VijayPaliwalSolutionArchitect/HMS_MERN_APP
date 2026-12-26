@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -68,13 +68,13 @@ export function NurseDispensingQueue() {
       header: 'Patient',
       accessorKey: 'patientId',
       cell: (row) =>
-        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.patientId?.userId?.firstName ?? ''} ${row.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Doctor',
       accessorKey: 'doctorId',
       cell: (row) =>
-        `${row.doctorId?.userId?.firstName ?? ''} ${row.doctorId?.userId?.lastName ?? ''}`.trim() || '—',
+        `${row.doctorId?.userId?.firstName ?? ''} ${row.doctorId?.userId?.lastName ?? ''}`.trim() || 'â€”',
     },
     {
       header: 'Date',
@@ -84,7 +84,7 @@ export function NurseDispensingQueue() {
     {
       header: 'Medications',
       accessorKey: 'lineItems',
-      cell: (row) => row.lineItems.map((item) => item.drugName).join(', ') || '—',
+      cell: (row) => row.lineItems.map((item) => item.drugName).join(', ') || 'â€”',
     },
     {
       header: 'Status',
@@ -114,7 +114,7 @@ export function NurseDispensingQueue() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dispensing Queue</h1>
+        <h1 className="font-display text-2xl font-bold text-foreground">Dispensing Queue</h1>
         <p className="text-muted-foreground">Active prescriptions awaiting dispensing</p>
       </div>
 
@@ -141,7 +141,7 @@ export function NurseDispensingQueue() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Prescription Detail</h2>
               <Button variant="outline" size="sm" onClick={() => setDetailId(null)}>
-                ✕ Close
+                âœ• Close
               </Button>
             </div>
           </CardHeader>
@@ -161,11 +161,11 @@ export function NurseDispensingQueue() {
                       <span>Date: {new Date(detailPrescription.createdAt).toLocaleDateString()}</span>
                       <span>
                         Patient:{' '}
-                        {`${detailPrescription.patientId?.userId?.firstName ?? ''} ${detailPrescription.patientId?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailPrescription.patientId?.userId?.firstName ?? ''} ${detailPrescription.patientId?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                       <span>
                         Doctor:{' '}
-                        {`${detailPrescription.doctorId?.userId?.firstName ?? ''} ${detailPrescription.doctorId?.userId?.lastName ?? ''}`.trim() || '—'}
+                        {`${detailPrescription.doctorId?.userId?.firstName ?? ''} ${detailPrescription.doctorId?.userId?.lastName ?? ''}`.trim() || 'â€”'}
                       </span>
                     </div>
                   </div>
@@ -192,7 +192,7 @@ export function NurseDispensingQueue() {
                             <td className="py-2 pr-4">{item.dosage}</td>
                             <td className="py-2 pr-4">{item.frequency}</td>
                             <td className="py-2 pr-4">{item.duration}</td>
-                            <td className="py-2">{item.quantity ?? '—'}</td>
+                            <td className="py-2">{item.quantity ?? 'â€”'}</td>
                           </tr>
                         ))}
                       </tbody>
